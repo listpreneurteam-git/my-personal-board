@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check, ChevronDown, CircleHelp, Clock3, Compass, DollarSign, Filter, Gauge, Layers3, Lightbulb, MousePointer2, Network, Plus, RotateCcw, Search, SlidersHorizontal, Sparkles, Target, TrendingUp, Wallet, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check, ChevronDown, CircleHelp, Clock3, Compass, DollarSign, Filter, Gauge, Layers3, Lightbulb, Menu, MousePointer2, Network, PanelLeftClose, PanelLeftOpen, Plus, RotateCcw, Search, SlidersHorizontal, Sparkles, Target, TrendingUp, Wallet, X } from 'lucide-react';
 import './styles.css';
 
 const models = [
@@ -35,6 +35,7 @@ const scoreLabel = n => ['','Very low','Low','Medium','High','Very high'][n] || 
 const rating = n => <span className="rating">{Array.from({length:5},(_,i)=><i key={i} className={i<n?'filled':''}/>)}</span>;
 
 function App(){
+  const [sidebarOpen,setSidebarOpen] = useState(true);
   const [activeTab,setActiveTab] = useState('overview');
   const [query,setQuery] = useState('');
   const [typeFilter,setTypeFilter] = useState('All');
@@ -56,7 +57,7 @@ function App(){
   const setNote = (id,value)=>setNotes(n=>({...n,[id]:value}));
   const setScore = (id,value)=>setScores(s=>({...s,[id]:Number(value)}));
 
-  return <div className="app-shell">
+  return <div className={`app-shell ${sidebarOpen?'':'sidebar-collapsed'}`}>
     <aside className="sidebar">
       <a className="brand" href="#"><span className="brand-mark"><Layers3 size={19}/></span><span>MY PERSONAL BOARD<small>BUSINESS MODEL LAB</small></span></a>
       <div className="side-label">WORKSPACE</div>
@@ -70,7 +71,7 @@ function App(){
     </aside>
 
     <main className="main">
-      <header className="topbar"><div className="crumb">Workspace <span>/</span> <b>{({overview:'Overview',compare:'Compare models',acquisition:'Traffic map',calculator:'Revenue lab',decision:'My decision'})[activeTab]}</b></div><div className="top-right"><span className="live-dot"/> Research framework <span className="avatar">PB</span></div></header>
+      <header className="topbar"><div className="topbar-left"><button className="sidebar-toggle" type="button" onClick={()=>setSidebarOpen(open=>!open)} aria-label={sidebarOpen?'Collapse sidebar':'Expand sidebar'} title={sidebarOpen?'Collapse sidebar':'Expand sidebar'}>{sidebarOpen?<PanelLeftClose size={17}/>:<PanelLeftOpen size={17}/>}</button><div className="crumb">Workspace <span>/</span> <b>{({overview:'Overview',compare:'Compare models',acquisition:'Traffic map',calculator:'Revenue lab',decision:'My decision'})[activeTab]}</b></div></div><div className="top-right"><span className="live-dot"/> Research framework <span className="avatar">PB</span></div></header>
       {activeTab==='overview'&&<section className="page">
         <div className="eyebrow"><span className="eyebrow-line"/> THE OPERATOR'S WHITEBOARD</div>
         <div className="hero-row"><div><h1>Choose the model.<br/><em>Design the machine.</em></h1><p className="hero-copy">A working map of online business models, how they make money, where customers come from, and what it takes to grow them.</p></div><div className="hero-stamp"><span>7</span><small>BUSINESS<br/>MODELS MAPPED</small></div></div>
